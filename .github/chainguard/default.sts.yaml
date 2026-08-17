@@ -1,8 +1,13 @@
 issuer: https://token.actions.githubusercontent.com
-subject_pattern: "repo:IQ-Solutions/.*"
+
+# The `(@[0-9]+)?` groups tolerate GitHub's immutable OIDC identifiers, which embed
+# the numeric org and repo IDs in the claims:
+#   repo:IQ-Solutions@6653583/nia-blsa-explorer@1311347741:environment:dev
+# Both the legacy and immutable forms are accepted so the policy works either way.
+subject_pattern: "repo:IQ-Solutions(@[0-9]+)?/.*"
 
 claim_pattern:
-  workflow_ref: "^IQ-Solutions/.*"
+  workflow_ref: "^IQ-Solutions(@[0-9]+)?/.*"
 
 repositories: []
 
