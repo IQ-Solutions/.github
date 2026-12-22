@@ -15,6 +15,7 @@ repositories:
   - hrsa-nhsc-deploy
   - hrsa-od-deploy
   - hrsa-ns-deploy
+  - hrsa-optn-deploy
 
 permissions:
   contents: write
